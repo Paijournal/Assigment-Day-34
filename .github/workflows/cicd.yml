@@ -17,6 +17,9 @@ jobs:
   compile:
     name: Compile Check
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./Assignment-day-34
 
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +39,9 @@ jobs:
     needs: compile
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_api_tests == true }}
+    defaults:
+      run:
+        working-directory: ./Assignment-day-34
     env:
       BASE_URL: ${{ secrets.BASE_URL }}
       TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
@@ -78,5 +84,5 @@ jobs:
         with:
           name: test-results
           path: |
-            target/surefire-reports/
-            target/site/surefire-report.html
+            Assignment-day-34/target/surefire-reports/
+            Assignment-day-34/target/site/surefire-report.html
